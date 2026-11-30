@@ -1,8 +1,8 @@
-# Blue Feathers Staffing Solutions LLP
+# Blue Feather Staffing Solutions LLP
 
-A modern, responsive corporate website developed for **Blue Feathers Staffing Solutions LLP**. The website showcases the company's recruitment services, industry expertise, business approach, and contact information while providing an accessible platform for job seekers and organizations looking for recruitment support.
+A modern, responsive corporate website developed for **Blue Feather Staffing Solutions LLP**. The website showcases the company's recruitment services, industry expertise, business approach, and contact information while providing an accessible platform for job seekers and organizations looking for recruitment support.
 
-🔗 **Live Website:** https://blue-feathers-staffing-eight.vercel.app/
+🔗 **Live Website:** https://blue-feather-five.vercel.app/
 
 🔗 **GitHub Repository:** https://github.com/sarveshmalviya87-sys/Blue-Feather
 
@@ -10,7 +10,7 @@ A modern, responsive corporate website developed for **Blue Feathers Staffing So
 
 ## 📌 Project Overview
 
-Blue Feathers Staffing Solutions LLP is a staffing and recruitment company focused on connecting businesses with suitable talent and helping individuals discover meaningful career opportunities.
+Blue Feather Staffing Solutions LLP is a staffing and recruitment company focused on connecting businesses with suitable talent and helping individuals discover meaningful career opportunities.
 
 This website serves as the company's digital presence, allowing visitors to:
 
@@ -112,11 +112,11 @@ The project is developed using the following technologies:
 ## 📂 Project Structure
 
 ```text
-Blue-Feathers-Staffing/
+Blue-Feather-Staffing/
 │
 ├── public/
 │   ├── assets/
-│   │   ├── blue-feathers-logo.png
+│   │   ├── blue-feather-logo.png
 │   │   └── founders.jpg
 │   │
 │   └── ...
@@ -164,13 +164,13 @@ Make sure you have installed:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/Anuragp-0407/Blue-Feathers-Staffing.git
+git clone https://github.com/sarveshmalviya87-sys/Blue-Feather
 ```
 
 ### Step 2: Navigate to the Project Directory
 
 ```bash
-cd Blue-Feathers-Staffing
+cd Blue-Feather-Staffing
 ```
 
 ### Step 3: Install Dependencies
