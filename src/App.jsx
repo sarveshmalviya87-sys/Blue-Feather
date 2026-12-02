@@ -1,5 +1,11 @@
-import { useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useLocation
+} from "react-router-dom";
 import ScrollToTop from "./ScrollToTop";
 import About from "./About";
 import Services from "./Services";
@@ -74,6 +80,81 @@ const industries = [
     icon: House,
   },
 ];
+
+// ================= SEO MANAGER =================
+
+function SEOManager() {
+  const location = useLocation();
+
+  const seoData = {
+    "/": {
+      title: "BLUE FEATHER | Staffing Solutions LLP",
+      description:
+        "BLUE FEATHER Staffing Solutions LLP connects businesses with the right talent and helps individuals discover meaningful career opportunities."
+    },
+
+    "/about": {
+      title: "About Us | BLUE FEATHER Staffing Solutions LLP",
+      description:
+        "Know more about BLUE FEATHER Staffing Solutions LLP, our vision, our founders and our commitment to connecting people with opportunities."
+    },
+
+    "/services": {
+      title: "Our Services | BLUE FEATHER Staffing Solutions LLP",
+      description:
+        "Explore recruitment and staffing solutions offered by BLUE FEATHER Staffing Solutions LLP across multiple industries."
+    },
+
+    "/faq": {
+      title: "FAQs | BLUE FEATHER Staffing Solutions LLP",
+      description:
+        "Find answers to frequently asked questions about BLUE FEATHER Staffing Solutions LLP and our recruitment services."
+    },
+
+    "/contact": {
+      title: "Contact Us | BLUE FEATHER Staffing Solutions LLP",
+      description:
+        "Contact BLUE FEATHER Staffing Solutions LLP for staffing, recruitment and career opportunities."
+    }
+  };
+
+  useEffect(() => {
+    const path = location.pathname.replace(/\/+$/, "") || "/";
+    const currentPage = seoData[path] || seoData["/"];
+
+    // Update page title
+    document.title = currentPage.title;
+
+    // Update meta description
+    let description = document.querySelector(
+      'meta[name="description"]'
+    );
+
+    if (!description) {
+      description = document.createElement("meta");
+      description.name = "description";
+      document.head.appendChild(description);
+    }
+
+    description.content = currentPage.description;
+
+    // Update canonical URL
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    );
+
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+
+    canonical.href = `https://blue-feather-five.vercel.app${path}`;
+
+  }, [location.pathname]);
+
+  return null;
+}
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -370,6 +451,7 @@ function HomePage() {
 function App() {
   return (
     <BrowserRouter>
+      <SEOManager />
       <ScrollToTop />
       <Navbar />
       <Routes>
